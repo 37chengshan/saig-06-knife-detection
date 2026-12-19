@@ -486,15 +486,16 @@
         <div class="panel-card">
           <div class="panel-hd">
             <h2>零泄露留出集阈值扫描</h2>
-            <span class="tag ok" id="calRecBadge">推荐阈值 0.50</span>
+            <span class="tag ok" id="calRecBadge">推荐阈值 0.35</span>
           </div>
           <div class="table-wrap">
-            <table class="data-table">
+            <table class="data-table" id="calTable">
               <thead>
-                <tr><th>阈值</th><th>SOHAS 召回</th><th>COCO 误报</th><th>Open Images 误报</th><th>三集合并误报</th><th>判定</th></tr>
+                <tr><th data-sort-key="threshold">阈值</th><th data-sort-key="recall">SOHAS 召回</th><th data-sort-key="coco">COCO 误报</th><th data-sort-key="oi">Open Images 误报</th><th data-sort-key="combined">三集合并误报</th><th data-sort-key="verdict">判定</th></tr>
               </thead>
               <tbody id="calTableBody"></tbody>
             </table>
+            <div class="table-pager" id="calPager" hidden></div>
           </div>
         </div>
       </section>
@@ -503,15 +504,30 @@
       <section class="tab-panel" id="tab-logs" hidden>
         <div class="panel-card">
           <div class="panel-hd">
+            <h2>本地道具刀与长条物核验记录</h2>
+            <span class="muted num" style="font-size:12px" id="detectHistMeta">本机离线留痕</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="detectHistTable">
+              <thead><tr><th data-sort-key="ts">检测时间</th><th data-sort-key="file">样本名称</th><th data-sort-key="triggered">识别结论</th><th data-sort-key="score">最高置信度</th><th data-sort-key="excluded">排除长条物</th><th data-sort-key="ms">耗时(ms)</th></tr></thead>
+              <tbody id="detectHistBody"></tbody>
+            </table>
+            <div class="table-pager" id="detectHistPager" hidden></div>
+          </div>
+        </div>
+
+        <div class="panel-card panel-stack-gap">
+          <div class="panel-hd">
             <h2>人工复核推送记录</h2>
             <span class="muted num" style="font-size:12px">统一预警复核台 · 3047</span>
           </div>
           <div id="logsEmpty" class="muted" style="padding:20px 4px">暂无推送记录。完成检测后人工点击「送人工复核 →」才会写入。</div>
           <div class="table-wrap">
             <table class="data-table" id="logsTable" hidden>
-              <thead><tr><th>时间</th><th>事件编号</th><th>点位</th><th>置信度</th><th>看板回执</th></tr></thead>
+              <thead><tr><th data-sort-key="time">时间</th><th data-sort-key="eventId">事件编号</th><th data-sort-key="cameraId">点位</th><th data-sort-key="score">置信度</th><th data-sort-key="status">看板回执</th></tr></thead>
               <tbody id="logsBody"></tbody>
             </table>
+            <div class="table-pager" id="logsPager" hidden></div>
           </div>
         </div>
       </section>
